@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portail EPS</title>
+<meta name="description" content="Portail des applications et sites d’EPS : APSA, EPI, UNSS, coordination.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f4e9c">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#1f4e9c;--bleu-fonce:#14325f;--orange:#f28c28;--fond:#f5f7fb;--carte:#fff;--texte:#1b2433;--doux:#5b6678;--bord:#dbe1ec;
+--ok:#1e7a46;--maj:#b45f06;--verif:#1f4e9c;--ko:#b3261e}
+@media(prefers-color-scheme:dark){:root{--fond:#0f1624;--carte:#18223a;--texte:#eef2fa;--doux:#a4afc4;--bord:#2b3856;--bleu:#6c9bea;--ok:#5fd08b;--maj:#f5b05c;--verif:#8db3f5;--ko:#ff8a80}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;background:var(--fond);color:var(--texte);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.15;margin:0}
+header{background:var(--bleu-fonce);color:#fff;border-bottom:4px solid var(--orange)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:16px;padding:14px 20px}
+#logo{width:64px;height:64px;border-radius:12px;background:#fff;object-fit:contain;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;flex:none}
+.bar h1{font-size:1.5rem;font-weight:800}
+.bar p{margin:2px 0 0;opacity:.8;font-size:.95rem}
+nav{background:var(--carte);border-bottom:1px solid var(--bord);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav .in{max-width:1100px;margin:auto;display:flex;gap:4px;overflow-x:auto;padding:0 12px}
+nav button{font:inherit;font-weight:700;background:none;border:0;border-bottom:4px solid transparent;color:var(--doux);padding:14px 14px 10px;cursor:pointer;white-space:nowrap}
+nav button:hover{color:var(--texte)}
+nav button[aria-selected=true]{color:var(--texte);border-bottom-color:var(--orange)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+main{max-width:1100px;margin:auto;padding:24px 20px 40px}
+section[hidden]{display:none}
+section.on{animation:in .25s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.ca{margin:0 0 32px}
+.ca h2{font-size:1.35rem;color:var(--bleu);padding-bottom:6px;border-bottom:2px solid var(--bord);margin-bottom:16px}
+.ca h2 b{color:var(--orange)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-left:5px solid var(--bleu);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.carte .ico{font-size:2rem;line-height:1}
+.carte h3{font-size:1.15rem}
+.sub{color:var(--doux);margin:0;font-size:.95rem}
+.carte p.d{margin:0;flex:1}
+.badge{align-self:flex-start;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:99px;border:1.5px solid currentColor}
+.s-ok{color:var(--ok)}.s-maj{color:var(--maj)}.s-verif{color:var(--verif)}.s-ko{color:var(--ko)}
+.btn{display:inline-block;text-align:center;text-decoration:none;font-weight:700;background:var(--bleu-fonce);color:#fff;padding:10px 14px;border-radius:8px;margin-top:4px}
+.btn:hover{background:var(--orange);color:#1b2433}
+.vide{color:var(--doux);font-style:italic;margin:0 0 8px}
+.tab{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--carte);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--bord);vertical-align:top}
+th{background:var(--bleu-fonce);color:#fff;font-family:"Bricolage Grotesque",sans-serif}
+td a{color:var(--bleu);font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--bleu-fonce);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{text-align:center;color:var(--doux);font-size:.8rem;padding:0 20px 24px;opacity:.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:560px){.bar h1{font-size:1.2rem}#logo{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<!-- Remplacer la valeur de src par votre logo en base64 : data:image/png;base64,.... -->
+<img id="logo" alt="Logo du collège" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f4e9c'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23f28c28'/%3E%3C/svg%3E">
+<div><h1>Portail EPS</h1><p>[NOM DU COLLÈGE]</p></div>
+</div></header>
+
+<nav aria-label="Rubriques"><div class="in" role="tablist" id="tabs"></div></nav>
+
+<main>
+<section id="apsa"></section>
+<section id="epi"></section>
+<section id="unss"></section>
+<section id="coord"></section>
+<section id="pp"></section>
+<section id="repertoire"></section>
+<section id="perso"></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer>[MON NOM]</footer>
+
+<script>
+/* ==== DONNÉES : seul endroit à modifier pour ajouter ou changer un site ==== */
+var STATUTS={ok:"✅ Exploitable",maj:"🔧 MAJ nécessaire",verif:"🔍 À vérifier",ko:"❌ Non exploitable"};
+var CA={
+ CA1:"Produire une performance optimale, mesurable à une échéance donnée",
+ CA2:"Adapter ses déplacements à des environnements variés",
+ CA3:"S’exprimer devant les autres par une prestation artistique et/ou acrobatique",
+ CA4:"Conduire et maîtriser un affrontement collectif ou interindividuel"};
+/* rub : CA1 CA2 CA3 CA4 EPI UNSS COORD PP */
+var SITES=[
+ {ico:"🧭",nom:"Course d’orientation",sub:"Lire une carte, se repérer, courir",st:"maj",prec:"MAJ en cours",
+  desc:"Application de course d’orientation pour les élèves.",url:"https://thomas-fabre.github.io/Course-orientation/",rub:"CA2"}
+];
+/* Page cachée : liens absents du répertoire */
+var PERSO=[
+ /* {ico:"🔗",nom:"Nom",url:"https://..."} */
+];
+/* ==== FIN DES DONNÉES ==== */
+
+var ONGLETS=[["apsa","APSA"],["epi","EPI · Sortie · Voyage"],["unss","UNSS"],["coord","Coordination EPS"],["pp","Professeur Principal"],["repertoire","Répertoire"]];
+var RUBRIQUES={EPI:"EPI · Sortie · Voyage",UNSS:"UNSS",COORD:"Coordination EPS",PP:"Professeur Principal"};
+var $=function(s){return document.querySelector(s)};
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function badge(s){return '<span class="badge s-'+s.st+'">'+STATUTS[s.st]+(s.st==="maj"&&s.prec?" : "+esc(s.prec):"")+'</span>'}
+function carte(s){return '<article class="carte"><span class="ico" aria-hidden="true">'+s.ico+'</span><h3>'+esc(s.nom)+'</h3><p class="sub">'+esc(s.sub)+'</p>'+badge(s)+'<p class="d">'+esc(s.desc)+'</p><a class="btn" href="'+s.url+'" target="_blank" rel="noopener">Accéder au site</a></article>'}
+function grille(l){return l.length?'<div class="grille">'+l.map(carte).join("")+'</div>':'<p class="vide">Aucun site pour le moment.</p>'}
+function de(r){return SITES.filter(function(s){return s.rub===r})}
+function cat(s){return CA[s.rub]?"APSA · "+s.rub:RUBRIQUES[s.rub]}
+
+$("#apsa").innerHTML=Object.keys(CA).map(function(k){return '<div class="ca"><h2><b>'+k+'</b> '+esc(CA[k])+'</h2>'+grille(de(k))+'</div>'}).join("");
+["EPI","UNSS","COORD","PP"].forEach(function(r){var id={EPI:"epi",UNSS:"unss",COORD:"coord",PP:"pp"}[r];$("#"+id).innerHTML='<div class="ca"><h2>'+RUBRIQUES[r]+'</h2>'+grille(de(r))+'</div>'});
+var tri=SITES.slice().sort(function(a,b){return a.nom.localeCompare(b.nom,"fr")});
+$("#repertoire").innerHTML='<div class="ca"><h2>Répertoire (ordre alphabétique)</h2><div class="tab"><table><thead><tr><th>Site</th><th>Catégorie</th><th>Statut</th><th>Lien</th></tr></thead><tbody>'+
+ tri.map(function(s){return '<tr><td>'+s.ico+' '+esc(s.nom)+'</td><td>'+cat(s)+'</td><td>'+badge(s)+'</td><td><a href="'+s.url+'" target="_blank" rel="noopener">Ouvrir</a></td></tr>'}).join("")+'</tbody></table></div></div>';
+$("#perso").innerHTML='<div class="ca"><h2>Perso</h2>'+(PERSO.length?'<div class="grille">'+PERSO.map(function(p){return '<article class="carte"><span class="ico">'+p.ico+'</span><h3>'+esc(p.nom)+'</h3><a class="btn" href="'+p.url+'" target="_blank" rel="noopener">Accéder au site</a></article>'}).join("")+'</div>':'<p class="vide">Aucune application pour le moment.</p>')+'</div>';
+
+/* Onglets */
+var bar=$("#tabs");
+bar.innerHTML=ONGLETS.map(function(o){return '<button role="tab" data-t="'+o[0]+'">'+o[1]+'</button>'}).join("");
+function aller(id){
+ if(!document.getElementById(id))id="apsa";
+ document.querySelectorAll("main section").forEach(function(s){var on=s.id===id;s.hidden=!on;s.classList.toggle("on",on)});
+ bar.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===id)});
+ if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+}
+bar.addEventListener("click",function(e){var b=e.target.closest("button");if(b)aller(b.dataset.t)});
+window.addEventListener("hashchange",function(){aller(location.hash.slice(1))});
+
+/* Page cachée : 5 clics rapides sur le logo */
+var n=0,t0,toast=$("#toast"),tt;
+function msg(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},1500)}
+$("#logo").addEventListener("click",function(){
+ var now=Date.now();if(now-t0>1500)n=0;t0=now;n++;
+ if(n>=5){n=0;aller("perso");msg("Page Perso ouverte")}
+ else if(n>=2)msg("Encore "+(5-n)+" clic"+(5-n>1?"s":""));
+});
+aller(location.hash.slice(1)||"apsa");
+
+/* PWA : enregistrement, rechargement auto à la nouvelle version */
+if("serviceWorker" in navigator){
+ var rec=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",function(){if(rec){rec=false;location.reload()}else rec=true});
+ window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").then(function(r){r.update()}).catch(function(){})});
+}
+</script>
+</body>
+</html>
