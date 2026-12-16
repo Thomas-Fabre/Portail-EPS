@@ -14,7 +14,6 @@ Dépôt : https://github.com/Thomas-Fabre/Portail-EPS
 | UNSS | Association sportive |
 | Coordination EPS | Outils de coordination du département |
 | Professeur Principal | Outils de professeur principal |
-| Devoirs faits |
 | Répertoire | Tous les sites, par ordre alphabétique |
 | Perso (caché) | S’ouvre après 5 clics rapides sur le logo. Absent du répertoire |
 
